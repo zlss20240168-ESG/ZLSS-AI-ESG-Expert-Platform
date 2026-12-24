@@ -57,7 +57,7 @@ const plan=document.getElementById('booking-plan');
 const dt=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
 const part=t=>dt.find(p=>p.type===t).value;
 const today=part('year')+'-'+part('month')+'-'+part('day');
-bookingDate.min=today;
+bookingDate.min=today; deadline.min=today;
 function withinThreeDays(value){return value&&((Date.parse(value+'T00:00:00Z')-Date.parse(today+'T00:00:00Z'))/86400000)<3}
 function updateBooking(){
  if(withinThreeDays(bookingDate.value)||withinThreeDays(deadline.value))urgency.value='急件（大師價）';
@@ -85,6 +85,18 @@ updateBooking();
 
 
 }
+document.querySelectorAll('[data-clear-referral]').forEach(button=>button.addEventListener('click',()=>{
+ try{sessionStorage.removeItem(referralKey)}catch{}
+ const here=new URL(location.href);here.searchParams.delete('ref');history.replaceState(null,'',here.href);
+ for(const link of document.querySelectorAll('a[href]')){
+  const to=new URL(link.href,location.origin);
+  if(to.origin===location.origin&&to.searchParams.has('ref')){to.searchParams.delete('ref');link.href=to.href}
+ }
+ for(const id of ['booking-ref','booking-ref-source','referral-code']){const e=document.getElementById(id);if(e)e.value=''}
+ for(const id of ['booking-ref-help','ref-note','referral-result']){const e=document.getElementById(id);if(e)e.hidden=true}
+ const status=document.getElementById('referral-clear-status');if(status)status.textContent=L('已清除本分頁推薦碼。','Referral code cleared for this tab.');
+}));
+
 if(document.getElementById("referral-generator")){
 /* Existing referral-code link generator */
 const referralGenerator=document.getElementById('referral-generator');

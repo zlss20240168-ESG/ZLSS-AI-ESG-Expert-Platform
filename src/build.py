@@ -3,6 +3,7 @@ from pathlib import Path
 import json, re, html as stdhtml
 from lxml import html, etree
 from topics import TOPICS
+from policy import POLICY
 
 ROOT=Path(__file__).resolve().parents[1]
 BASE='https://zlss-esg-expert-platform.zlss20240168.chatgpt.site'
@@ -14,10 +15,11 @@ original=html.fromstring(source)
 mapping=dict(line.split('\t',1) for line in (SRC/'ui-en.tsv').read_text().splitlines() if line.strip())
 orig_js=original.xpath('//body/script')[0].text
 orig_css=original.xpath('//style')[0].text
-pages=['home','services','faqs','experts','order','inquiry','referral','submitted']
+pages=['home','services','faqs','experts','order','inquiry','referral','submitted','privacy','terms','not-found']
 site_paths={p:('' if p=='home' else p+'/') for p in pages}
 site_paths.update({p:'services/'+p+'/' for p in TOPICS})
-indexable=[p for p in site_paths if p not in ('submitted',)]
+site_paths['not-found']='404/'
+indexable=[p for p in site_paths if p not in ('submitted','not-found')]
 meta={
 'home':{'zh':('AI × ESG 專家共享平台｜碳盤查、ISO、AI 導入顧問｜智理科服 ZLSS','智理科服 ZLSS 提供線上 ESG 顧問、AI 導入顧問、ISO 14064-1、GHG Protocol、ISO 管理系統差距檢視。專家每小時 NT$3,600，首次 2 小時 NT$7,200。'),'en':('AI × ESG Expert Sharing Platform | Online ISO, GHG & AI Consulting | ZLSS','Book focused online ESG and enterprise AI consulting. ISO 14064-1 GHG inventories, GHG Protocol, ISO management systems and AI readiness. Expert sessions from NT$7,200 for two hours.')},
 'services':{'zh':('AI 與 ESG 顧問服務｜GHG Protocol、ISO、碳盤查｜ZLSS','按需預約 ESG 與 AI 專家諮詢。ISO 14064-1、GHG Protocol、ISO 9001、14001、50001、永續揭露與 AI 導入的差距檢視。'),'en':('ESG & AI Consulting Services | ISO, GHG Protocol, Carbon Accounting | ZLSS','Explore focused expert consultations for organizational greenhouse gas inventories, ISO management systems, GHG Protocol, sustainability disclosure and enterprise AI implementation.')},
@@ -25,9 +27,12 @@ meta={
 'experts':{'zh':('AI 與 ESG 專家媒合｜專家、大師線上諮詢｜ZLSS','依 ISO、溫室氣體盤查、永續揭露、AI 導入等問題媒合專家與大師。專家每小時 NT$3,600，大師 NT$7,200。'),'en':('AI & ESG Expert Matching | Expert and Master Advisors | ZLSS','Match your organization with an expert or master advisor for ISO, GHG inventories, sustainability disclosure and AI adoption. Transparent hourly rates and shared credits.')},
 'order':{'zh':('ESG 與 AI 顧問費用｜專家諮詢點數與預約價格｜ZLSS','透明費率：專家 NT$3,600／小時，大師 NT$7,200／小時；首次兩小時 NT$7,200，買 10 點送 2 點 NT$36,000，6 個月效期。'),'en':('AI & ESG Consulting Prices | Expert Hourly Rates and Credit Packages | ZLSS','Transparent hourly rates: experts NT$3,600, masters NT$7,200. Try a two-hour expert session for NT$7,200, or buy 10 credits and get 2 free for NT$36,000.')},
 'inquiry':{'zh':('預約 AI 與 ESG 專家線上諮詢｜訂購表單｜ZLSS','提交企業 AI、碳盤查、GHG Protocol、ISO 與永續顧問預約需求，選擇首次體驗、12 點方案或使用已購買點數。'),'en':('Book Online AI & ESG Consulting | Appointment Request | ZLSS','Request an online consultation for AI, carbon inventories, GHG Protocol, ISO or ESG. Select a first session, 12-credit package, or use existing credits.')},
-'referral':{'zh':('專屬推薦連結產生器｜AI × ESG 專家共享平台｜ZLSS','輸入既有三位數推薦碼產生分享連結，客戶預約表單自動帶入推薦碼。'),'en':('Referral Link Generator | AI × ESG Expert Sharing Platform | ZLSS','Generate a personal link from your existing three-digit referral code; the code is carried into the appointment request form.')},
+'referral':{'zh':('專屬推薦連結產生器｜AI × ESG 專家共享平台｜ZLSS','輸入三位數推薦碼產生分享連結，客戶預約表單自動帶入推薦碼。'),'en':('Referral Link Generator | AI × ESG Expert Sharing Platform | ZLSS','Generate a personal link from a three-digit referral code; the code is carried into the appointment request form.')},
 'submitted':{'zh':('已收到預約需求｜ZLSS','預約需求送出後，請等候智理科服確認安排。'),'en':('Appointment Request Submitted | ZLSS','After submitting your request, wait for ZLSS to confirm the arrangements.')}
 }
+for key,info in POLICY.items():
+ meta[key]={lang:(info[lang][0]+('｜ZLSS' if lang=='zh' else ' | ZLSS'),info[lang][1]) for lang in ('zh','en')}
+meta['not-found']={'zh':('找不到頁面｜ZLSS','此頁面不存在或已移動。返回首頁或前往服務、價格及預約。'),'en':('Page not found | ZLSS','This page is missing or moved. Return home or find services, pricing and booking.')}
 for key,topic in TOPICS.items():
  meta[key]={lang:(topic[lang]['title']+'｜ZLSS' if lang=='zh' else topic[lang]['title']+' | ZLSS',topic[lang]['intro']) for lang in ('zh','en')}
 
@@ -70,10 +75,19 @@ faq_zh_overrides={
 }
 for i in faq['zh']:
  if i['id'] in faq_zh_overrides:i['a']=faq_zh_overrides[i['id']]
+for lang in ('zh','en'):
+ for i in faq[lang]:
+  if lang=='zh':
+   i['a']=i['a'].replace('，不會再被四五十萬的整套報價嚇到','，再評估是否需要投入整套輔導')
+   i['a']=i['a'].replace('常見報價四五十萬起跳，期程拉很長','費用與期程依專案範圍而異')
+   i['a']=i['a'].replace('您不用一次押四五十萬去賭一個沒合作過的顧問','您不必在尚未合作前一次購買完整方案')
+  if i['id']=='A12':
+   i['a']='保密。諮詢中看到的文件、數據及盤查資料只用於您約定的案件，未經同意不向無關第三方披露，法律要求除外。需要時可先簽保密協議（NDA）再開始。文件僅透過約定的管道提供；不宜留檔的資料可透過視訊畫面共同討論。請勿在公開預約表單提供機密資料。' if lang=='zh' else 'Yes. Documents, data and inventory information reviewed in consultation are used only for your agreed case and are not disclosed to unrelated third parties without consent, except when legally required. A confidentiality agreement (NDA) can be arranged before the session begins. Share files only through agreed channels; if material should not be retained, discuss it by screen sharing. Do not send confidential data through the public booking form.'
 
-def faq_item(i,lang):
+
+def faq_item(i,lang,featured=False):
  d=elt('details',data_faq_group=i['g'],data_faq_id=i['id'])
- d.append(elt('summary',i['id']+'. '+i['q']))
+ d.append(elt('summary',i['q'] if featured else i['id']+'. '+i['q']))
  a=elt('p'); token='【訂購表單】' if lang=='zh' else '[BOOKING]'
  parts=i['a'].split(token); a.text=parts[0]
  for v in parts[1:]:
@@ -124,7 +138,22 @@ const urgency=document.getElementById''',1)
  if(urgent&&plan.selectedIndex===1)plan.value='';''')
  for zh,en in {'（選填）':'(optional)','正在送出，請完成郵件服務的安全驗證（如出現）。':'Submitting. Complete email-service security verification if prompted.','送出前請確認資料正確。這不是付款或預約確認。':'Please confirm your details before submitting. This is not a payment or appointment confirmation.'}.items():
   booking=booking.replace("'"+zh+"'",f"L({json.dumps(zh,ensure_ascii=False)},{json.dumps(en,ensure_ascii=False)})")
+ booking=booking.replace('bookingDate.min=today;','bookingDate.min=today; deadline.min=today;')
  booking+='\n}'
+ booking += '''
+document.querySelectorAll('[data-clear-referral]').forEach(button=>button.addEventListener('click',()=>{
+ try{sessionStorage.removeItem(referralKey)}catch{}
+ const here=new URL(location.href);here.searchParams.delete('ref');history.replaceState(null,'',here.href);
+ for(const link of document.querySelectorAll('a[href]')){
+  const to=new URL(link.href,location.origin);
+  if(to.origin===location.origin&&to.searchParams.has('ref')){to.searchParams.delete('ref');link.href=to.href}
+ }
+ for(const id of ['booking-ref','booking-ref-source','referral-code']){const e=document.getElementById(id);if(e)e.value=''}
+ for(const id of ['booking-ref-help','ref-note','referral-result']){const e=document.getElementById(id);if(e)e.hidden=true}
+ const status=document.getElementById('referral-clear-status');if(status)status.textContent=L('已清除本分頁推薦碼。','Referral code cleared for this tab.');
+}));
+'''
+
  ref=orig_js[orig_js.index('/* Existing referral-code'):orig_js.index('// The three carousel buttons')]
  ref=ref.replace("const canonicalHome='https://zlss-esg-expert-platform.zlss20240168.chatgpt.site/';","const canonicalHome='https://zlss-esg-expert-platform.zlss20240168.chatgpt.site'+langPrefix;")
  ref=ref.replace("const url=new URL(location.href);url.search='';url.searchParams.set('ref',code);url.hash='inquiry';return url.href;","const url=new URL(langPrefix+'inquiry/',location.origin);url.searchParams.set('ref',code);return url.href;")
@@ -172,6 +201,9 @@ if(faqList){
 
 # Shared local assets; no font CDN or added tracking scripts.
 css=orig_css+'''
+/* Policy pages, skip navigation and referral clearing */
+.skip-link{position:absolute;top:8px;left:10px;z-index:9999;transform:translateY(-180%);padding:10px 18px;border-radius:8px;background:#fff;color:var(--ink);font-weight:700;box-shadow:0 0 0 2px var(--ink)}.skip-link:focus{transform:none}.policy-wrap{max-width:940px;margin-inline:auto}.policy-section{padding:20px 0;border-bottom:1px solid var(--line)}.policy-section h2{font-size:1.35rem;margin:0 0 10px}.policy-section p{max-width:850px}.policy-section a,.privacy-form-note a{text-decoration:underline;color:var(--ink);font-weight:700}.policy-date,.privacy-form-note{font-size:.9rem;color:var(--muted)}.privacy-form-note{margin:14px 0 7px}.text-action{background:none;border:0;padding:3px 0;color:var(--ink);text-decoration:underline;font:inherit;cursor:pointer;text-align:left;align-self:flex-start}.text-action:focus-visible,.skip-link:focus-visible{outline:2px solid var(--ink);outline-offset:3px}#svc-customer-carbon{scroll-margin-top:120px}.footer .actions{flex-wrap:wrap}
+
 /* Accessible language navigation and crawlable topic content. */
 .language-switch{display:flex;align-items:center;gap:9px;font-size:.87rem;white-space:nowrap;flex-shrink:0}
 .language-switch a{font-weight:700;text-decoration:underline;text-underline-offset:3px}
@@ -214,7 +246,17 @@ def add_schema(head,page,lang):
 def build_page(page,lang):
  zh=lang=='zh'; doc=deepcopy(original); head=doc.xpath('//head')[0]; body=doc.xpath('//body')[0]; main=doc.xpath('//main')[0]; doc.set('lang','zh-Hant' if zh else 'en')
  # Remove other page bodies rather than leaving duplicated hidden content in each indexed HTML.
- if page in TOPICS:
+ if page in POLICY or page=='not-found':
+  for child in list(main):main.remove(child)
+  if page in POLICY:
+   title,desc,sections=POLICY[page][lang]
+   blocks=''.join(f'<section class="section policy-section"><h2>{E(h)}</h2><p>{p}</p></section>' for h,p in sections)
+   main.append(html.fromstring(f'<div id="{page}" class="page active"><div class="wrap policy-wrap"><div class="pagehero"><h1>{E(title)}</h1><p class="lead">{E(desc)}</p><p class="policy-date">{"更新日期：2026-12-24" if zh else "Last updated: 2026-12-24"}</p></div>{blocks}</div></div>'))
+  else:
+   links=[('home','首頁','Home'),('services','服務','Services'),('faqs','常見問答','FAQ'),('experts','專家','Experts'),('order','訂購','Pricing'),('inquiry','預約','Booking'),('referral','推薦連結','Referral')]
+   cards=''.join(f'<a class="phone" href="{path(key,lang)}">{z if zh else e}</a>' for key,z,e in links)
+   main.append(html.fromstring(f'<div id="not-found" class="page active"><div class="wrap policy-wrap"><div class="pagehero"><p class="policy-date">404</p><h1>{"找不到頁面" if zh else "Page not found"}</h1><p class="lead">{"這個頁面可能已移動或不存在，請使用以下連結繼續瀏覽。" if zh else "This page may have moved or does not exist. Continue using one of the links below."}</p><div class="actions"><a class="btn" href="{path('home',lang)}">{"返回首頁" if zh else "Return home"}</a><a class="phone" href="tel:0913955339">0913-955-339</a></div><section class="section topic-block"><h2>{"繼續瀏覽" if zh else "Continue browsing"}</h2><div class="actions">{cards}</div></section></div></div></div>'))
+ elif page in TOPICS:
   for child in list(main):main.remove(child)
   main.append(topic_page(page,lang))
  else:
@@ -250,6 +292,36 @@ def build_page(page,lang):
  if page=='inquiry':
   urgent_note=doc.get_element_by_id('booking-urgent-note')
   urgent_note.text += ' 急件不適用首次體驗方案，請選購 12 點方案或使用已購買點數。' if zh else ' Urgent requests are not eligible for the first expert session; select the 12-credit package or use existing credits.'
+ if page=='inquiry':
+  consent=doc.xpath('//label[@class="booking-consent"]/span')[0]
+  consent.text='我已閱讀' if zh else 'I have read the '
+  a=elt('a','隱私權政策' if zh else 'Privacy Policy',href=path('privacy',lang),target='_blank',rel='noopener'); a.tail='，同意智理科服為本次詢問、訂購、預約及聯絡處理上述資料，並由 FormSubmit 轉送至智理科服業務信箱。' if zh else ' and consent to ZLSS processing these details for this inquiry, order, booking and contact, and to FormSubmit forwarding them to the ZLSS business mailbox.'
+  consent.append(a)
+  para=elt('p',class_='privacy-form-note');para.text='資料將經第三方表單與郵件服務處理。提交前請參閱' if zh else 'Your details are processed by third-party form and email services. Before submitting, review the '
+  aa=elt('a','資料處理告知' if zh else 'data notice',href=path('privacy',lang),target='_blank',rel='noopener');aa.tail='及' if zh else ' and ';para.append(aa)
+  bb=elt('a','服務條款' if zh else 'service terms',href=path('terms',lang),target='_blank',rel='noopener');bb.tail='。送出並非付款或預約確認。' if zh else '. Submission is not payment or appointment confirmation.';para.append(bb)
+  consent_label=consent.getparent();consent_label.addprevious(para)
+  ref_field=doc.get_element_by_id('booking-ref').getparent()
+  ref_field.append(elt('small','推薦碼在本分頁工作階段保留；可清除或修改。' if zh else 'Referral codes are kept for this tab’s session; you may clear or change them.'))
+  ref_field.append(elt('button','清除推薦碼' if zh else 'Clear referral code',type='button',data_clear_referral='',class_='text-action'))
+  ref_field.append(elt('small',id='referral-clear-status',role='status',aria_live='polite'))
+ if page=='referral':
+  intro=doc.xpath('//*[@class="referral-intro"]/p')[0]
+  intro.text='輸入您的三位數推薦碼，複製專屬網址分享給客戶。客戶由該網址進入時，預約表單自動帶入推薦碼。' if zh else 'Enter your three-digit referral code, copy the link and share it. An appointment opened from the link will carry the code.'
+  hint=doc.get_element_by_id('referral-code-hint')
+  hint.text='輸入 001～999 的三位數碼（例如 001、168、999）。系統僅檢查格式；推薦資格與歸屬由智理科服核對確認。' if zh else 'Enter three digits from 001 to 999 (e.g. 001, 168, 999). This checks the format only; ZLSS verifies referral eligibility and attribution.'
+  doc.xpath('//*[@class="referral-steps"]//li')[0].text='輸入您的推薦碼，產生並複製專屬網址。' if zh else 'Enter your referral code, generate and copy the link.'
+  panel=doc.xpath('//*[@class="referral-panel"]')[0]
+  notice=elt('p','推薦網址的有效格式碼會保存在目前瀏覽分頁的 sessionStorage；關閉分頁通常清除。重新開啟含碼網址會再次帶入，不需要時可清除。' if zh else 'A valid-format code in a referral link is stored for this browser tab’s session (sessionStorage); closing the tab normally clears it. Opening a URL with a code can set it again. Clear it if not needed.',class_='referral-hint')
+  panel.append(notice);panel.append(elt('button','清除本分頁推薦碼' if zh else 'Clear this tab’s referral code',type='button',data_clear_referral='',class_='text-action'));panel.append(elt('p',id='referral-clear-status',role='status',aria_live='polite'))
+ if page=='services':
+  cards=doc.get_element_by_id('svc-carbon').xpath('.//*[@class="card"]')
+  if len(cards)>1:cards[1].set('id','svc-customer-carbon')
+ if page=='home':
+  carbon=doc.xpath('//main//a[@href="#svc-carbon"]')
+  for a in carbon:
+   if a.text_content().strip().startswith('03'):a.set('href','#svc-customer-carbon')
+  for frame in doc.xpath('//iframe[@id="video-player"]'):frame.set('loading','lazy')
  # Convert legacy internal nav to true crawlable locale URLs, preserving service anchors.
  for a in doc.xpath('//a[starts-with(@href,"#")]'):
   h=a.get('href')[1:]
@@ -260,7 +332,7 @@ def build_page(page,lang):
   spec=doc.xpath('//*[contains(concat(" ",normalize-space(@class)," ")," platform-specialties ")]//a')
   if len(spec)==2:spec[0].set('href',path('ai-consulting',lang));spec[1].set('href',path('esg-consulting',lang))
   featured=doc.get_element_by_id('featured')
-  for n in ['A1','A4','A9','A10','A6','A12']:featured.append(faq_item(next(x for x in faq[lang] if x['id']==n),lang))
+  for n in ['A1','A4','A6','A9','A10','A12']:featured.append(faq_item(next(x for x in faq[lang] if x['id']==n),lang,featured=True))
   # Add crawlable topic links, text supporting the H1 and accurate provider context.
   append_html(main[0],topic_grid(lang))
  elif page=='services':
@@ -280,6 +352,19 @@ def build_page(page,lang):
  for a in nav.xpath('.//a'):
   target='services' if page in TOPICS else page
   a.set('aria-current','page' if a.get('href')==path(target,lang) else 'false')
+ nav.set('aria-label','主要導覽' if zh else 'Main navigation')
+ if not zh:
+  for a in nav.xpath('./a'):
+   if a.get('href')==path('experts',lang):a.text='Experts'
+   if a.get('href')==path('inquiry',lang):a.text='Booking'
+ main.set('id','main-content');main.set('tabindex','-1')
+ body.insert(0,elt('a','跳至主要內容' if zh else 'Skip to main content',href='#main-content',class_='skip-link'))
+ foot=doc.xpath('//footer/div')[0]
+ actions=foot.xpath('./div[@class="actions"]')[0]
+ actions.append(elt('a','隱私權政策' if zh else 'Privacy Policy',href=path('privacy',lang)))
+ actions.append(elt('a','服務條款' if zh else 'Service Terms',href=path('terms',lang)))
+ for img in doc.xpath('//img'):
+  if img.get('alt') is None:img.set('alt','');img.set('aria-hidden','true')
  # Remove old inline styles and scripts, including duplicate FAQ data text.
  for e in list(head):
   if e.tag in ('title','style','script') or (e.tag=='meta' and (e.get('property') or e.get('name')=='description')):head.remove(e)
@@ -287,11 +372,16 @@ def build_page(page,lang):
  title,desc=meta[page][lang]
  head.append(elt('title',title))
  head.append(elt('meta',name='description',content=desc))
- head.append(elt('meta',name='robots',content='noindex, follow' if page=='submitted' else 'index, follow, max-image-preview:large'))
+ head.append(elt('meta',name='robots',content='noindex, follow' if page in ('submitted','not-found') else 'index, follow, max-image-preview:large'))
  head.append(elt('link',rel='canonical',href=url(page,lang)))
  for lng,code in [('zh','zh-Hant'),('en','en'),('zh','x-default')]:head.append(elt('link',rel='alternate',hreflang=code,href=url(page,lng)))
  for k,v in {'og:title':title,'og:description':desc,'og:type':'website','og:url':url(page,lang),'og:site_name':'AI × ESG 專家共享平台' if zh else 'AI × ESG Expert Sharing Platform','og:locale':'zh_TW' if zh else 'en_US','og:locale:alternate':'en_US' if zh else 'zh_TW'}.items():head.append(elt('meta',property=k,content=v))
- head.append(elt('meta',name='twitter:card',content='summary'))
+ for k,v in {'og:image':BASE+'/assets/share-'+lang+'.png','og:image:type':'image/png','og:image:width':'1200','og:image:height':'630','og:image:alt':'智理科服 AI × ESG 專家共享平台｜0913-955-339' if zh else 'ZLSS AI × ESG Expert Sharing Platform | 0913-955-339'}.items():head.append(elt('meta',property=k,content=v))
+ head.append(elt('meta',name='twitter:card',content='summary_large_image'))
+ head.append(elt('meta',name='twitter:image',content=BASE+'/assets/share-'+lang+'.png'))
+ head.append(elt('meta',name='twitter:image:alt',content='智理科服 AI × ESG 專家共享平台' if zh else 'ZLSS AI × ESG Expert Sharing Platform'))
+ head.append(elt('link',rel='icon',href='/favicon.ico',type='image/x-icon'))
+ head.append(elt('link',rel='apple-touch-icon',href='/apple-touch-icon.png',sizes='180x180'))
  head.append(elt('meta',name='twitter:title',content=title));head.append(elt('meta',name='twitter:description',content=desc))
  head.append(elt('link',rel='stylesheet',href='/assets/site.css'))
  add_schema(head,page,lang)
@@ -302,7 +392,10 @@ def build_page(page,lang):
  return out
 
 for lang in ('zh','en'):
- for page in site_paths:build_page(page,lang)
+ for page in site_paths:
+  generated=build_page(page,lang)
+  if page=='not-found':
+   (DIST/('en/' if lang=='en' else '')/'404.html').write_bytes(generated.read_bytes())
 
 # Valid XML, with each page's reciprocal language mappings.
 NS='http://www.sitemaps.org/schemas/sitemap/0.9'; XHTML='http://www.w3.org/1999/xhtml'

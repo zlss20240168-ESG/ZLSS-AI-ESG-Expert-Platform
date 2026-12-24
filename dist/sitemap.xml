@@ -85,6 +85,30 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://zlss-esg-expert-platform.zlss20240168.chatgpt.site/referral/"/>
   </url>
   <url>
+    <loc>https://zlss-esg-expert-platform.zlss20240168.chatgpt.site/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://zlss-esg-expert-platform.zlss20240168.chatgpt.site/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zlss-esg-expert-platform.zlss20240168.chatgpt.site/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zlss-esg-expert-platform.zlss20240168.chatgpt.site/privacy/"/>
+  </url>
+  <url>
+    <loc>https://zlss-esg-expert-platform.zlss20240168.chatgpt.site/en/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://zlss-esg-expert-platform.zlss20240168.chatgpt.site/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zlss-esg-expert-platform.zlss20240168.chatgpt.site/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zlss-esg-expert-platform.zlss20240168.chatgpt.site/privacy/"/>
+  </url>
+  <url>
+    <loc>https://zlss-esg-expert-platform.zlss20240168.chatgpt.site/terms/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://zlss-esg-expert-platform.zlss20240168.chatgpt.site/terms/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zlss-esg-expert-platform.zlss20240168.chatgpt.site/en/terms/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zlss-esg-expert-platform.zlss20240168.chatgpt.site/terms/"/>
+  </url>
+  <url>
+    <loc>https://zlss-esg-expert-platform.zlss20240168.chatgpt.site/en/terms/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://zlss-esg-expert-platform.zlss20240168.chatgpt.site/terms/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zlss-esg-expert-platform.zlss20240168.chatgpt.site/en/terms/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zlss-esg-expert-platform.zlss20240168.chatgpt.site/terms/"/>
+  </url>
+  <url>
     <loc>https://zlss-esg-expert-platform.zlss20240168.chatgpt.site/services/iso-14064-1/</loc>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://zlss-esg-expert-platform.zlss20240168.chatgpt.site/services/iso-14064-1/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://zlss-esg-expert-platform.zlss20240168.chatgpt.site/en/services/iso-14064-1/"/>

@@ -1,5 +1,15 @@
 # CHANGELOG / 版本紀錄
 
+## Sites v15 — 2026-12-24 (Taiwan)
+- Published to the original URL. Sites source commit `da11ef88cee51f17cdbc01d957f9bc0dd681506d`.
+- Added bilingual privacy and terms pages, form data notice and required consent text linked to the policy. Disclosed FormSubmit forwarding, official 30-day submission archive, third-party services, cookies and tab-session referral storage. Retained existing rates and booking conditions; do not assume a fixed internal retention period not confirmed by ZLSS.
+- Added bilingual 1200×630 share images, favicon.ico, Apple touch icon and Open Graph/Twitter metadata; added branded 404 templates and explicit bilingual 404 pages with navigation, noindex. Actual hosting fallback on an unknown production URL remains unverified.
+- Aligned FAQ confidentiality, removed conflicting unverified market price generalizations, harmonized English navigation and home scenarios; separate customer-carbon anchor, six featured unnumbered questions, labeled main navigation and skip link.
+- Referral generator explains format-only validation, trim behavior and tab storage; clear button removes stored and URL referral code, including hidden booking field. Deadline and booking date cannot be in the past. No changes to FormSubmit recipient, three approved plans, video IDs or player volume/rotation. One lazy iframe is preserved; no forced click-only facade.
+- Local validation: 36 HTML routes (including two explicit 404 pages), 32 sitemap URLs, 31 FAQs per language, no errors; JavaScript syntax passed; preview verified bilingual forms, referral clearing, date minimums, privacy page, actual three plan options and 404 template. Actual unknown-path response, live mail delivery and real-device performance not independently verified due to browser origin restriction. YouTube playback in preview requested sign-in; original carousel retained.
+- Production deployment succeeded (Sites native status). No search-index or rich-result guarantee. No live booking request submitted.
+
+
 ## Sites v14 — 2026-12-24 (Taiwan)
 - Published at the same production URL. Sites source commit `ca1a6a90bc34d5abc3f7a5f5bd62ab1339fb4c8f`.
 - 30 static bilingual routes, 28 indexable sitemap URLs, 31 FAQ answers per language, seven detailed ISO, GHG, AI and ESG service topics per language.
