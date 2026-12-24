@@ -1,0 +1,36 @@
+# ZLSS AI × ESG Expert Sharing Platform / 智理科服 AI × ESG 專家共享平台
+> Online expert consultations for organizational GHG inventories, ISO management systems, sustainability disclosure and enterprise AI adoption. Expert NT$3,600/hour; master NT$7,200/hour; minimum 2 hours. Advice only, not independent certification or verification.
+> 線上 AI 與 ESG 專家諮詢，專家 NT$3,600／小時、大師 NT$7,200／小時，每次至少 2 小時。提供指導而非獨立驗證或代做。
+## 繁體中文 / Traditional Chinese
+- [AI × ESG 專家共享平台｜碳盤查、ISO、AI 導入顧問｜智理科服 ZLSS](https://zlss-esg-expert-platform.zlss20240168.chatgpt.site/): 智理科服 ZLSS 提供線上 ESG 顧問、AI 導入顧問、ISO 14064-1、GHG Protocol、ISO 管理系統差距檢視。專家每小時 NT$3,600，首次 2 小時 NT$7,200。
+- [AI 與 ESG 顧問服務｜GHG Protocol、ISO、碳盤查｜ZLSS](https://zlss-esg-expert-platform.zlss20240168.chatgpt.site/services/): 按需預約 ESG 與 AI 專家諮詢。ISO 14064-1、GHG Protocol、ISO 9001、14001、50001、永續揭露與 AI 導入的差距檢視。
+- [AI × ESG 顧問常見問答｜碳盤查、ISO、點數費率｜ZLSS](https://zlss-esg-expert-platform.zlss20240168.chatgpt.site/faqs/): 31 題常見問答，了解 ESG 與 AI 顧問服務、ISO 14064-1 與 GHG Protocol、價格、線上預約、點數及查證準備。
+- [AI 與 ESG 專家媒合｜專家、大師線上諮詢｜ZLSS](https://zlss-esg-expert-platform.zlss20240168.chatgpt.site/experts/): 依 ISO、溫室氣體盤查、永續揭露、AI 導入等問題媒合專家與大師。專家每小時 NT$3,600，大師 NT$7,200。
+- [ESG 與 AI 顧問費用｜專家諮詢點數與預約價格｜ZLSS](https://zlss-esg-expert-platform.zlss20240168.chatgpt.site/order/): 透明費率：專家 NT$3,600／小時，大師 NT$7,200／小時；首次兩小時 NT$7,200，買 10 點送 2 點 NT$36,000，6 個月效期。
+- [預約 AI 與 ESG 專家線上諮詢｜訂購表單｜ZLSS](https://zlss-esg-expert-platform.zlss20240168.chatgpt.site/inquiry/): 提交企業 AI、碳盤查、GHG Protocol、ISO 與永續顧問預約需求，選擇首次體驗、12 點方案或使用已購買點數。
+- [專屬推薦連結產生器｜AI × ESG 專家共享平台｜ZLSS](https://zlss-esg-expert-platform.zlss20240168.chatgpt.site/referral/): 輸入既有三位數推薦碼產生分享連結，客戶預約表單自動帶入推薦碼。
+- [ISO 14064-1 組織溫室氣體盤查顧問｜ZLSS](https://zlss-esg-expert-platform.zlss20240168.chatgpt.site/services/iso-14064-1/): 從組織邊界、排放源鑑別到活動數據與清冊，協助企業找出 ISO 14064-1:2018 盤查缺口，準備可追溯的證據。
+- [GHG Protocol 企業碳盤查與 Scope 1、2、3 顧問｜ZLSS](https://zlss-esg-expert-platform.zlss20240168.chatgpt.site/services/ghg-protocol/): 協助企業比較既有清冊與 GHG Protocol 的適用要求，辨識直接排放、能源間接排放及價值鏈排放資料缺口。
+- [ISO 9001 品質管理系統改版與差距檢視顧問｜ZLSS](https://zlss-esg-expert-platform.zlss20240168.chatgpt.site/services/iso-9001/): 以既有品質管理流程、內部稽核與文件為基礎，釐清 ISO 9001 改版差距與先後順序，不必先決定全面重做。
+- [ISO 14001 環境管理系統改版與稽核準備顧問｜ZLSS](https://zlss-esg-expert-platform.zlss20240168.chatgpt.site/services/iso-14001/): 聚焦環境考量面、合規義務、運作管制、目標及改善證據，協助企業辨識 ISO 14001 既有體系的改版缺口。
+- [ISO 50001 能源管理系統顧問與能源績效檢視｜ZLSS](https://zlss-esg-expert-platform.zlss20240168.chatgpt.site/services/iso-50001/): 協助企業從能源審查、重大能源使用、能源績效指標與基線著手，找出 ISO 50001 能源管理的資料與制度缺口。
+- [AI 專家共享平台｜企業 AI 導入顧問｜ZLSS](https://zlss-esg-expert-platform.zlss20240168.chatgpt.site/services/ai-consulting/): 面對企業想導入 AI 卻不知道從哪開始的問題，先評估工作流程、資料、使用者需求、風險與證據品質，再選擇具體的起步場景。
+- [ESG 專家共享平台｜企業永續揭露與 ESG 顧問｜ZLSS](https://zlss-esg-expert-platform.zlss20240168.chatgpt.site/services/esg-consulting/): 結合企業已有資料與利害關係人需求，釐清 ESG 資料、氣候風險、永續報告、供應鏈回應與稽核準備的優先順序。
+
+## English
+- [AI × ESG Expert Sharing Platform | Online ISO, GHG & AI Consulting | ZLSS](https://zlss-esg-expert-platform.zlss20240168.chatgpt.site/en/): Book focused online ESG and enterprise AI consulting. ISO 14064-1 GHG inventories, GHG Protocol, ISO management systems and AI readiness. Expert sessions from NT$7,200 for two hours.
+- [ESG & AI Consulting Services | ISO, GHG Protocol, Carbon Accounting | ZLSS](https://zlss-esg-expert-platform.zlss20240168.chatgpt.site/en/services/): Explore focused expert consultations for organizational greenhouse gas inventories, ISO management systems, GHG Protocol, sustainability disclosure and enterprise AI implementation.
+- [AI & ESG Consulting FAQ | GHG Inventories, ISO & Pricing | ZLSS](https://zlss-esg-expert-platform.zlss20240168.chatgpt.site/en/faqs/): Find 31 answers on AI and ESG advisory services, organizational carbon inventories, ISO and GHG Protocol, consultation credits, booking and verification preparation.
+- [AI & ESG Expert Matching | Expert and Master Advisors | ZLSS](https://zlss-esg-expert-platform.zlss20240168.chatgpt.site/en/experts/): Match your organization with an expert or master advisor for ISO, GHG inventories, sustainability disclosure and AI adoption. Transparent hourly rates and shared credits.
+- [AI & ESG Consulting Prices | Expert Hourly Rates and Credit Packages | ZLSS](https://zlss-esg-expert-platform.zlss20240168.chatgpt.site/en/order/): Transparent hourly rates: experts NT$3,600, masters NT$7,200. Try a two-hour expert session for NT$7,200, or buy 10 credits and get 2 free for NT$36,000.
+- [Book Online AI & ESG Consulting | Appointment Request | ZLSS](https://zlss-esg-expert-platform.zlss20240168.chatgpt.site/en/inquiry/): Request an online consultation for AI, carbon inventories, GHG Protocol, ISO or ESG. Select a first session, 12-credit package, or use existing credits.
+- [Referral Link Generator | AI × ESG Expert Sharing Platform | ZLSS](https://zlss-esg-expert-platform.zlss20240168.chatgpt.site/en/referral/): Generate a personal link from your existing three-digit referral code; the code is carried into the appointment request form.
+- [ISO 14064-1 organizational GHG inventory consulting | ZLSS](https://zlss-esg-expert-platform.zlss20240168.chatgpt.site/en/services/iso-14064-1/): Identify gaps in organizational boundaries, emission sources, activity data and inventory evidence under ISO 14064-1:2018.
+- [GHG Protocol corporate carbon inventory and Scope 1, 2 and 3 consulting | ZLSS](https://zlss-esg-expert-platform.zlss20240168.chatgpt.site/en/services/ghg-protocol/): Compare existing inventory practices with applicable GHG Protocol requirements and identify data gaps across direct, purchased-energy and value-chain emissions.
+- [ISO 9001 quality management system update and gap assessment | ZLSS](https://zlss-esg-expert-platform.zlss20240168.chatgpt.site/en/services/iso-9001/): Review current quality-management processes, audit records and documentation to prioritize ISO 9001 transition gaps rather than automatically rebuilding the entire system.
+- [ISO 14001 environmental management system update and audit readiness | ZLSS](https://zlss-esg-expert-platform.zlss20240168.chatgpt.site/en/services/iso-14001/): Review environmental aspects, compliance obligations, operational controls, objectives and improvement evidence to identify ISO 14001 transition gaps.
+- [ISO 50001 energy management system consulting and energy performance review | ZLSS](https://zlss-esg-expert-platform.zlss20240168.chatgpt.site/en/services/iso-50001/): Review energy use, significant energy uses, performance indicators and baselines to identify gaps in ISO 50001 energy management data and processes.
+- [AI Expert Sharing Platform | Enterprise AI adoption consulting | ZLSS](https://zlss-esg-expert-platform.zlss20240168.chatgpt.site/en/services/ai-consulting/): Start with workflow, data, user needs, risks and evidence quality before choosing a practical enterprise AI use case.
+- [ESG Expert Sharing Platform | Sustainability disclosure and ESG consulting | ZLSS](https://zlss-esg-expert-platform.zlss20240168.chatgpt.site/en/services/esg-consulting/): Assess existing data against stakeholder needs to prioritize ESG information, climate-risk disclosures, sustainability reporting, supply-chain responses and audit readiness.
+
+This file is a supplementary website index. It does not declare eligibility for or guarantee AI search inclusion.

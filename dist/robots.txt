@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+Sitemap: https://zlss-esg-expert-platform.zlss20240168.chatgpt.site/sitemap.xml
